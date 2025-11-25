@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños - Mi Amor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Toggle de tema -->
+    <button class="theme-toggle" id="theme-toggle">🌙</button>
+
+    <!-- Control de audio -->
+    <button class="audio-toggle" id="audio-toggle">🔊</button>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">❤️ Feliz Cumpleaños</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#mensajes">Mensajes</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#recuerdos">Recuerdos</a></li>
+                <li><a href="#juego-memoria">Juego</a></li>
+                <li><a href="#quiz-amor">Quiz</a></li>
+                <li><a href="#carta-amor">Carta</a></li>
+                <li><a href="#regalos">Regalos</a></li>
+                <li><a href="#sorpresa">Sorpresa</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" id="typewriter-text"></h1>
+            <p class="hero-subtitle">Cada día a tu lado es un regalo, pero hoy celebramos el tuyo</p>
+            <div class="time-counter" id="time-counter">
+                <div class="time-unit">
+                    <span class="time-number">25</span>
+                    <span class="time-label">Año</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-number">10</span>
+                    <span class="time-label">Mes</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-number">24</span>
+                    <span class="time-label">Dia</span>
+                </div>
+            </div>
+            <button id="start-btn" class="cta-btn">Iniciar Celebración</button>
+        </div>
+        <div class="floating-hearts"></div>
+        <div class="particles-container" id="particles-hero"></div>
+    </section>
+
+    <!-- Sección Mensajes -->
+    <section id="mensajes" class="messages-section">
+        <div class="container">
+            <h2 class="section-title">Mensajes Especiales</h2>
+            <div class="daily-quote" id="daily-quote">
+                <div class="quote-loading">Cargando frase del día...</div>
+            </div>
+            <div class="messages-container">
+                <!-- Mensajes predefinidos -->
+            </div>
+        </div>
+        <div class="particles-container" id="particles-messages"></div>
+    </section>
+
+    <!-- Sección Galería 3D -->
+    <section id="galeria" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Galería de Amor</h2>
+            <div class="gallery-3d">
+                <div class="carousel" id="carousel">
+                    <!-- Imágenes cargadas dinámicamente -->
+                </div>
+            </div>
+            <div class="gallery-controls">
+                <button id="prev-btn" class="gallery-btn">‹</button>
+                <button id="next-btn" class="gallery-btn">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Recuerdos Interactiva -->
+    <section id="recuerdos" class="memories-section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Línea de Tiempo</h2>
+            <div class="interactive-timeline" id="interactive-timeline">
+                <!-- Timeline items cargados dinámicamente -->
+            </div>
+            <div class="memory-stats">
+                <div class="memory-count">
+                    <span id="memory-count">0</span> recuerdos especiales
+                </div>
+            </div>
+        </div>
+        <div class="floating-photos" id="floating-photos"></div>
+    </section>
+
+    <!-- Juego de Memoria -->
+    <section id="juego-memoria" class="memory-game-section">
+        <div class="container">
+            <h2 class="section-title">Nuestro Juego de Memoria</h2>
+            <div class="memory-game-container">
+                <div class="memory-grid" id="memory-grid"></div>
+                <div class="memory-stats">
+                    <p>Intentos: <span id="attempts">0</span></p>
+                    <p>Parejas: <span id="matches">0</span>/6</p>
+                    <p>Tiempo: <span id="game-time">0</span>s</p>
+                </div>
+                <button id="reset-game" class="game-btn">Reiniciar Juego</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz de Amor -->
+    <section id="quiz-amor" class="quiz-section">
+        <div class="container">
+            <h2 class="section-title">¿Cuánto Sabes de Nosotros?</h2>
+            <div class="quiz-container">
+                <div class="quiz-progress" id="quiz-progress"></div>
+                <div class="quiz-question" id="current-question"></div>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div class="quiz-result hidden" id="quiz-result">
+                    <h3 id="quiz-score"></h3>
+                    <p id="quiz-message"></p>
+                    <button id="retry-quiz" class="quiz-btn">Intentar Nuevamente</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carta de Amor Interactiva -->
+    <section id="carta-amor" class="love-letter-section">
+        <div class="container">
+            <h2 class="section-title">Mi Carta Para Ti</h2>
+            <div class="letter-container">
+                <div class="letter-paper">
+                    <div class="letter-content">
+                        <div class="letter-header">
+                            <span class="letter-date" id="letter-date"></span>
+                        </div>
+                        <h3 class="letter-salutation">Mi Querido Amor,</h3>
+                        <div class="letter-body" contenteditable="true" id="letter-body">
+                            <p>En este día tan especial, quiero que sepas lo mucho que significas para mí...</p>
+                            <p>Desde que llegaste a mi vida, todo ha cobrado un nuevo significado. Tu sonrisa ilumina mis días y tu amor llena mi corazón de una felicidad que nunca antes había conocido.</p>
+                            <p>Hoy, en tu cumpleaños, quiero prometerte que estaré a tu lado en cada momento, apoyándote, amándote y haciendo que cada día sea tan especial como te mereces.</p>
+                            <p>Eres mi sueño hecho realidad, mi razón para sonreír cada mañana, y mi mayor fortuna.</p>
+                            <p>Con todo mi amor,</p>
+                        </div>
+                        <div class="letter-signature">
+                            <p>Para siempre tuyo,</p>
+                            <p class="signature">Daniela Quintero Rueda</p>
+                        </div>
+                    </div>
+                    <div class="letter-seal" id="letter-seal">
+                        <span>Amor Eterno</span>
+                    </div>
+                </div>
+                <div class="letter-controls">
+                    <button id="save-letter" class="letter-btn">Guardar Carta</button>
+                    <button id="print-letter" class="letter-btn">Imprimir Carta</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regalos Virtuales -->
+    <section id="regalos" class="gifts-section">
+        <div class="container">
+            <h2 class="section-title">Tus Regalos Virtuales</h2>
+            <div class="gifts-container">
+                <div class="gift-box" data-gift="flores">
+                    <div class="gift-icon">💐</div>
+                    <h3>Ramo de Flores</h3>
+                    <p>Flores tan hermosas como tú</p>
+                </div>
+                <div class="gift-box" data-gift="chocolate">
+                    <div class="gift-icon">🍫</div>
+                    <h3>Caja de Chocolates</h3>
+                    <p>Dulces como tu sonrisa</p>
+                </div>
+                <div class="gift-box" data-gift="joya">
+                    <div class="gift-icon">💎</div>
+                    <h3>Joyería Especial</h3>
+                    <p>Brillantes como tus ojos</p>
+                </div>
+                <div class="gift-box" data-gift="viaje">
+                    <div class="gift-icon">✈️</div>
+                    <h3>Viaje Romántico</h3>
+                    <p>Aventuras juntos</p>
+                </div>
+                <div class="gift-box" data-gift="cena">
+                    <div class="gift-icon">🍽️</div>
+                    <h3>Cena Especial</h3>
+                    <p>Momento íntimo</p>
+                </div>
+                <div class="gift-box" data-gift="poema">
+                    <div class="gift-icon">📜</div>
+                    <h3>Poema de Amor</h3>
+                    <p>Palabras desde el corazón</p>
+                </div>
+            </div>
+            <div class="gift-message hidden" id="gift-message">
+                <h3 id="gift-title"></h3>
+                <p id="gift-description"></p>
+                <button id="close-gift" class="gift-btn">Cerrar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sorpresa Final -->
+    <section id="sorpresa" class="surprise-section">
+        <div class="container">
+            <h2 class="section-title">Sorpresa Final</h2>
+            <div class="surprise-container">
+                <button id="surprise-btn" class="surprise-btn">¡Descubrir Sorpresa!</button>
+                <div id="surprise-content" class="surprise-content hidden">
+                    <div class="surprise-message">
+                        <h3>¡Feliz Cumpleaños Mi Amor!</h3>
+                        <p>Eres la persona más maravillosa que he conocido. Gracias por existir y por ser tú. Este cumpleaños es solo el comienzo de un año lleno de amor y felicidad para nosotros.</p>
+                        <div class="achievements" id="achievements">
+                            <h4>Logros Desbloqueados:</h4>
+                            <ul id="achievements-list"></ul>
+                        </div>
+                    </div>
+                    <div class="fireworks-container" id="fireworks-container"></div>
+                </div>
+            </div>
+            <div class="export-section">
+                <button id="export-btn" class="export-btn">💾 Guardar Recuerdo</button>
+                <button id="share-btn" class="export-btn">📤 Compartir</button>
+            </div>
+        </div>
+        <div class="confetti-container" id="confetti-container"></div>
+    </section>
+
+    <!-- AR Experience -->
+    <div class="ar-experience hidden" id="ar-experience">
+        <div class="ar-content">
+            <h3>✨ Experiencia Especial ✨</h3>
+            <p>Escanea este código para una sorpresa adicional</p>
+            <div id="qrcode"></div>
+            <button id="close-ar" class="ar-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal para imagen ampliada -->
+    <div id="image-modal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <div id="caption"></div>
+    </div>
+
+    <!-- Notificación de logros -->
+    <div id="achievement-notification" class="achievement-notification hidden">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-content">
+            <h4>Logro Desbloqueado</h4>
+            <p id="achievement-text"></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
